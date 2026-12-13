@@ -2732,4 +2732,5 @@ Qualquer arquivo criado em `resources/views/components/nome-componente.blade.php
 - **Slots Padrão:** O corpo interno da tag (`{{ $slot }}`).
 - **Slots Nomeados:** Blocos estruturados com `<x-slot:cabecalho>...</x-slot:cabecalho>`.
 
+
 ---
