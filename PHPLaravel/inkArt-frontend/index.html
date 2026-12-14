@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkArt Studio — Tatuagem & Piercing</title>
+    
+    <!-- Google Fonts: Tipografia Gótica/Editorial + Sans Minimalista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN para visualização imediata) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        inkBlack: '#0B0B0B',
+                        inkCharcoal: '#161412',
+                        inkBrown: '#3D2314',
+                        inkBrownHover: '#52301C',
+                        inkCream: '#F5EFE6',
+                        inkCreamDark: '#E6DDD0',
+                        inkWhite: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        gothic: ['"UnifrakturMaguntia"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(11, 11, 11, 0.65), rgba(11, 11, 11, 0.95)), 
+                              url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Estilo pílula inspirado na referência 2 */
+        .pill-btn {
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-inkCream text-inkBlack font-sans antialiased selection:bg-inkBrown selection:text-inkCream">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-inkWhite/95 backdrop-blur border-b border-inkBlack/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-center group">
+                <span class="font-gothic text-3xl tracking-wider text-inkBlack group-hover:text-inkBrown transition">inkart</span>
+                <span class="text-[9px] uppercase tracking-[0.35em] text-inkBrown font-semibold -mt-1">Tattoo & Piercing</span>
+            </a>
+
+            <!-- Links de Navegação (Pílulas + Links) -->
+            <nav class="hidden md:flex items-center gap-3 text-xs uppercase tracking-widest font-medium">
+                <a href="#catalogo" class="pill-btn border border-inkBlack/30 px-4 py-1.5 hover:bg-inkBlack hover:text-inkWhite">Catálogo</a>
+                <a href="#agendamentos" class="pill-btn border border-inkBlack/30 px-4 py-1.5 hover:bg-inkBlack hover:text-inkWhite">Agendamentos</a>
+                <a href="#clientes" class="pill-btn border border-inkBlack/30 px-4 py-1.5 hover:bg-inkBlack hover:text-inkWhite">Clientes (+18)</a>
+                <a href="#sobre" class="px-3 py-1.5 text-inkBlack/70 hover:text-inkBrown">O Estúdio</a>
+            </nav>
+
+            <!-- Botão CTA Principal -->
+            <a href="#agendamentos" class="bg-inkBlack text-inkWhite text-xs uppercase tracking-widest font-semibold px-5 py-3 flex items-center gap-2 hover:bg-inkBrown transition">
+                <span>Agendar Sessão</span>
+                <span>↗</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-bg relative min-h-[82vh] flex flex-col justify-between text-inkWhite px-6 py-12 overflow-hidden">
+        <!-- Top Info Bar -->
+        <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-start gap-6 text-xs tracking-widest uppercase text-inkCream/80">
+            <div class="space-y-1">
+                <p class="hover:text-inkWhite cursor-pointer">Instagram</p>
+                <p class="hover:text-inkWhite cursor-pointer">WhatsApp: (11) 99999-0000</p>
+            </div>
+            <p class="max-w-sm text-right leading-relaxed text-[11px] text-inkCream/90">
+                Cada traço carrega uma parte de quem você é. Arte na pele, biossegurança rigorosa e joalheria em titânio grau implante.
+            </p>
+        </div>
+
+        <!-- Tipografia Gigante Central (Inspiração Uroki + Rune) -->
+        <div class="max-w-7xl mx-auto w-full my-auto text-center relative z-10 py-10">
+            <p class="text-xs uppercase tracking-[0.4em] text-inkCream/70 mb-3">Estúdio Autoral • Atendimento +18</p>
+            <h1 class="font-gothic text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-wide text-inkWhite drop-shadow-lg">
+                where every tattoo tells a legendary tale
+            </h1>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#agendamentos" class="bg-inkCream text-inkBlack px-8 py-3.5 text-xs uppercase tracking-widest font-bold hover:bg-inkBrown hover:text-inkWhite transition">
+                    Agendar Sessão Agora
+                </a>
+                <a href="#catalogo" class="border border-inkCream/40 text-inkCream px-8 py-3.5 text-xs uppercase tracking-widest font-semibold hover:bg-inkWhite/10 transition">
+                    Explorar Catálogo
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="max-w-7xl mx-auto w-full flex flex-wrap justify-between items-end gap-4 pt-6 border-t border-inkWhite/15 text-xs uppercase tracking-widest">
+            <span class="text-inkCream/70">São Paulo, Brasil • Sistema Interno v1.0</span>
+            <div class="flex gap-6 text-inkCream/90">
+                <span>Realismo</span>
+                <span>Blackwork</span>
+                <span>Fine Line</span>
+                <span>Body Piercing</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ALERTA GLOBAL DE FEEDBACK (Simulando Session Flash do Laravel) ================= -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-md"></div>
+
+    <!-- ================= PILAR 2: CATÁLOGO DE PRODUTOS E SERVIÇOS ================= -->
+    <section id="catalogo" class="bg-inkBlack text-inkWhite py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Cabeçalho + Botão Novo Item -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-inkWhite/15">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.3em] text-inkCream/60">Pilar 02 • Serviços & Aftercare</span>
+                    <h2 class="font-gothic text-4xl md:text-5xl text-inkCream mt-2">catálogo de sessões & joias</h2>
+                </div>
+
+                <!-- Filtros e Ordenação (Requisito do Pilar 2) -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <select id="filter-tipo" onchange="renderCatalogo()" class="bg-inkCharcoal border border-inkWhite/20 text-inkCream text-xs uppercase tracking-wider px-4 py-2.5 focus:outline-none focus:border-inkBrown">
+                        <option value="todos">Todos os Tipos</option>
+                        <option value="servico">Apenas Serviços</option>
+                        <option value="produto">Apenas Produtos</option>
+                    </select>
+
+                    <select id="filter-categoria" onchange="renderCatalogo()" class="bg-inkCharcoal border border-inkWhite/20 text-inkCream text-xs uppercase tracking-wider px-4 py-2.5 focus:outline-none focus:border-inkBrown">
+                        <option value="todas">Todas Categorias</option>
+                        <option value="Tatuagem">Tatuagem</option>
+                        <option value="Piercing">Piercing</option>
+                        <option value="Joias">Joias em Titânio</option>
+                        <option value="Cuidados">Pomadas & Aftercare</option>
+                    </select>
+
+                    <select id="sort-preco" onchange="renderCatalogo()" class="bg-inkCharcoal border border-inkWhite/20 text-inkCream text-xs uppercase tracking-wider px-4 py-2.5 focus:outline-none focus:border-inkBrown">
+                        <option value="padrao">Ordenar por Preço</option>
+                        <option value="asc">Menor Preço</option>
+                        <option value="desc">Maior Preço</option>
+                    </select>
+
+                    <button onclick="toggleModal('modal-produto')" class="bg-inkBrown hover:bg-inkBrownHover text-inkWhite text-xs uppercase tracking-widest font-semibold px-5 py-2.5 transition">
+                        + Novo Item
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Cards do Catálogo -->
+            <div id="grid-catalogo" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <!-- Renderizado via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PILAR 3: MÓDULO DE AGENDAMENTO ================= -->
+    <section id="agendamentos" class="bg-inkCream py-20 px-6 border-b border-inkBlack/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <span class="text-xs uppercase tracking-[0.3em] text-inkBrown font-semibold">Pilar 03 • Agenda & Orçamento Automático</span>
+                <h2 class="font-gothic text-4xl md:text-5xl text-inkBlack mt-2">agendamento de sessões</h2>
+                <p class="text-sm text-inkBlack/70 mt-2 max-w-2xl">
+                    Selecione o cliente maior de 18 anos, combine sessões de tatuagem/piercing com joias ou pomadas cicatrizantes e valide automaticamente disponibilidade de horário.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Formulário de Novo Agendamento (5 colunas) -->
+                <div class="lg:col-span-5 bg-inkWhite p-8 border border-inkBlack/15 shadow-sm">
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-inkBrown border-b border-inkBlack/10 pb-3 mb-6">
+                        Nova Reserva no Estúdio
+                    </h3>
+
+                    <form id="form-agendamento" onsubmit="criarAgendamento(event)" class="space-y-5">
+                        <!-- Cliente -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Cliente Cadastrado (+18) *</label>
+                            <select id="ag-cliente" required class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-inkBrown">
+                                <!-- Populado via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Profissional / Sala -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Artista / Sala *</label>
+                            <select id="ag-profissional" required class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-inkBrown">
+                                <option value="Sala 01 — Tatuagem (Artista Kael)">Sala 01 — Tatuagem (Artista Kael)</option>
+                                <option value="Sala 02 — Tatuagem (Artista Maya)">Sala 02 — Tatuagem (Artista Maya)</option>
+                                <option value="Cabine 03 — Body Piercing (Luna)">Cabine 03 — Body Piercing (Luna)</option>
+                            </select>
+                        </div>
+
+                        <!-- Data e Horário -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Data da Sessão *</label>
+                                <input type="date" id="ag-data" required class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-inkBrown">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Horário Início *</label>
+                                <input type="time" id="ag-hora" required class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2.5 text-sm focus:outline-none focus:border-inkBrown">
+                            </div>
+                        </div>
+
+                        <!-- Seleção Múltipla de Serviços e Produtos -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold mb-2">Serviços & Produtos Vinculados *</label>
+                            <div id="ag-itens-lista" class="max-h-48 overflow-y-auto border border-inkBlack/15 bg-inkCream/30 p-3 space-y-2">
+                                <!-- Checkboxes populados via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Resumo Automático (Duração e Valor Total) -->
+                        <div class="bg-inkCharcoal text-inkCream p-4 flex justify-between items-center">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-inkCream/60">Duração Estimada</p>
+                                <p id="ag-resumo-duracao" class="text-sm font-semibold">0 min</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] uppercase tracking-widest text-inkCream/60">Valor Total</p>
+                                <p id="ag-resumo-total" class="text-xl font-bold text-inkWhite">R$ 0,00</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-inkBrown hover:bg-inkBrownHover text-inkWhite text-xs uppercase tracking-widest font-bold py-3.5 transition">
+                            Confirmar Agendamento
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Lista de Agendamentos (7 colunas) -->
+                <div class="lg:col-span-7 bg-inkWhite p-8 border border-inkBlack/15 shadow-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-4 border-b border-inkBlack/10 pb-4 mb-6">
+                        <h3 class="text-xs uppercase tracking-widest font-bold text-inkBlack">
+                            Agenda do Estúdio
+                        </h3>
+                        <span class="text-xs text-inkBlack/60">Bloqueio automático de conflitos ativo</span>
+                    </div>
+
+                    <div id="lista-agendamentos" class="space-y-4">
+                        <!-- Cards de agendamento renderizados via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PILAR 1: CADASTRO DE CLIENTES (ENTIDADE PRINCIPAL) ================= -->
+    <section id="clientes" class="bg-inkWhite py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-inkBlack/15">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.3em] text-inkBrown font-semibold">Pilar 01 • Conformidade Legal & Ficha Clínica</span>
+                    <h2 class="font-gothic text-4xl md:text-5xl text-inkBlack mt-2">clientes cadastrados</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <input type="text" id="busca-cliente" onkeyup="renderClientes()" placeholder="Buscar por nome ou CPF..." class="bg-inkCream/60 border border-inkBlack/20 px-4 py-2.5 text-sm w-64 focus:outline-none focus:border-inkBrown">
+                    <button onclick="toggleModal('modal-cliente')" class="bg-inkBlack hover:bg-inkBrown text-inkWhite text-xs uppercase tracking-widest font-semibold px-5 py-2.5 transition">
+                        + Cadastrar Cliente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabela Responsiva de Clientes -->
+            <div class="overflow-x-auto mt-8 border border-inkBlack/15">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-inkBlack text-inkCream text-[11px] uppercase tracking-widest">
+                            <th class="py-3.5 px-4">Cliente</th>
+                            <th class="py-3.5 px-4">CPF</th>
+                            <th class="py-3.5 px-4">Nascimento / Idade</th>
+                            <th class="py-3.5 px-4">Telefone</th>
+                            <th class="py-3.5 px-4">Alergias / Observações</th>
+                            <th class="py-3.5 px-4 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-clientes" class="divide-y divide-inkBlack/10 text-sm">
+                        <!-- Renderizado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO EDITORIAL "WELCOME TO INKART" (Inspiração Rune) ================= -->
+    <section id="sobre" class="bg-inkCharcoal text-inkWhite py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1200&q=80" alt="Bancada de Tatuagem" class="w-full h-[420px] object-cover grayscale contrast-125 border border-inkWhite/10">
+            </div>
+            <div class="lg:col-span-5 bg-inkWhite text-inkBlack p-10 shadow-2xl lg:-ml-20 relative z-10">
+                <h2 class="font-gothic text-4xl text-inkBlack mb-4">welcome to inkart.</h2>
+                <p class="text-sm text-inkBlack/80 leading-relaxed mb-6">
+                    Nosso estúdio celebra a arte autoral, a individualidade e a segurança em cada procedimento. Atendemos exclusivamente maiores de 18 anos com materiais 100% descartáveis, esterilização hospitalar e joias em titânio biocompatível.
+                </p>
+                <div class="border-t border-inkBlack/10 pt-4 flex items-center justify-between text-xs uppercase tracking-widest font-semibold text-inkBrown">
+                    <span>Biossegurança ANVISA</span>
+                    <span>•</span>
+                    <span>Arte Exclusiva</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-inkWhite text-inkBlack border-t border-inkBlack/15 pt-14 pb-8 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-inkBlack/10">
+            <div>
+                <span class="font-gothic text-4xl">inkart</span>
+                <p class="text-xs uppercase tracking-[0.3em] text-inkBrown mt-1">Tattoo & Piercing Studio</p>
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs uppercase tracking-widest font-medium">
+                <a href="#catalogo" class="hover:text-inkBrown">Catálogo</a>
+                <a href="#agendamentos" class="hover:text-inkBrown">Agendamentos</a>
+                <a href="#clientes" class="hover:text-inkBrown">Clientes</a>
+                <a href="#sobre" class="hover:text-inkBrown">Biossegurança</a>
+            </div>
+            <a href="#agendamentos" class="bg-inkBlack text-inkWhite px-6 py-3 text-xs uppercase tracking-widest font-semibold hover:bg-inkBrown transition">
+                Agendar Agora
+            </a>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between text-[11px] uppercase tracking-widest text-inkBlack/60 gap-2">
+            <span>© 2026 InkArt Studio — Projeto Integrador SENAI-SP (Cenário 06)</span>
+            <span>Laravel 13 • PostgreSQL • Sanctum API</span>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL: CADASTRAR CLIENTE (PILAR 1) ================= -->
+    <div id="modal-cliente" class="hidden fixed inset-0 z-50 bg-inkBlack/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-inkWhite max-w-lg w-full p-8 border border-inkBlack shadow-2xl">
+            <div class="flex justify-between items-center border-b border-inkBlack/10 pb-4 mb-6">
+                <h3 class="font-gothic text-3xl text-inkBlack">cadastrar cliente</h3>
+                <button onclick="toggleModal('modal-cliente')" class="text-inkBlack/60 hover:text-inkBlack text-xl">&times;</button>
+            </div>
+
+            <form onsubmit="cadastrarCliente(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Nome Completo *</label>
+                    <input type="text" id="cli-nome" required placeholder="Ex: Mariana Silva" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">CPF (Único) *</label>
+                        <input type="text" id="cli-cpf" required placeholder="000.000.000-00" maxlength="14" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Data de Nascimento (+18) *</label>
+                        <input type="date" id="cli-nasc" required class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Telefone / WhatsApp *</label>
+                    <input type="text" id="cli-tel" required placeholder="(11) 98888-7777" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Alergias / Histórico Médico *</label>
+                    <textarea id="cli-alergias" rows="2" required placeholder="Ex: Alergia a látex, níquel ou 'Nenhuma alergia relatada'" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="toggleModal('modal-cliente')" class="px-5 py-2.5 text-xs uppercase tracking-widest border border-inkBlack/20">Cancelar</button>
+                    <button type="submit" class="bg-inkBrown hover:bg-inkBrownHover text-inkWhite px-6 py-2.5 text-xs uppercase tracking-widest font-bold">Salvar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CADASTRAR PRODUTO/SERVIÇO (PILAR 2) ================= -->
+    <div id="modal-produto" class="hidden fixed inset-0 z-50 bg-inkBlack/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-inkWhite max-w-lg w-full p-8 border border-inkBlack shadow-2xl">
+            <div class="flex justify-between items-center border-b border-inkBlack/10 pb-4 mb-6">
+                <h3 class="font-gothic text-3xl text-inkBlack">novo serviço ou produto</h3>
+                <button onclick="toggleModal('modal-produto')" class="text-inkBlack/60 hover:text-inkBlack text-xl">&times;</button>
+            </div>
+
+            <form onsubmit="cadastrarItemCatalogo(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Nome do Item *</label>
+                    <input type="text" id="item-nome" required placeholder="Ex: Sessão Tatuagem Média (15cm)" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Tipo *</label>
+                        <select id="item-tipo" onchange="alternarCampoTipo()" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                            <option value="servico">Serviço</option>
+                            <option value="produto">Produto</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Categoria *</label>
+                        <select id="item-categoria" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                            <option value="Tatuagem">Tatuagem</option>
+                            <option value="Piercing">Piercing</option>
+                            <option value="Joias">Joias em Titânio</option>
+                            <option value="Cuidados">Pomadas & Aftercare</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Preço (R$) *</label>
+                        <input type="number" step="0.01" min="1" id="item-preco" required placeholder="450.00" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                    </div>
+                    <div id="campo-duracao">
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Duração Estimada (min) *</label>
+                        <input type="number" min="15" id="item-duracao" value="120" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                    </div>
+                    <div id="campo-estoque" class="hidden">
+                        <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Qtd. em Estoque *</label>
+                        <input type="number" min="0" id="item-estoque" value="15" class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Descrição *</label>
+                    <textarea id="item-desc" rows="2" required placeholder="Detalhes do procedimento ou especificação da joia/pomada..." class="w-full bg-inkCream/50 border border-inkBlack/20 px-3.5 py-2 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="toggleModal('modal-produto')" class="px-5 py-2.5 text-xs uppercase tracking-widest border border-inkBlack/20">Cancelar</button>
+                    <button type="submit" class="bg-inkBrown hover:bg-inkBrownHover text-inkWhite px-6 py-2.5 text-xs uppercase tracking-widest font-bold">Adicionar ao Catálogo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT: SIMULAÇÃO DAS REGRAS DE NEGÓCIO DO CENÁRIO 06 ================= -->
+    <script>
+        // Dados Iniciais (Simulando Seeders do Laravel)
+        let clientes = [
+            { id: 1, nome: 'Camila Andrade', cpf: '412.890.123-45', nascimento: '1998-05-14', telefone: '(11) 98765-4321', alergias: 'Nenhuma alergia relatada' },
+            { id: 2, nome: 'Rafael Monteiro', cpf: '389.451.998-10', nascimento: '1994-11-02', telefone: '(11) 99123-8877', alergias: 'Sensibilidade leve a esparadrapo comum' },
+            { id: 3, nome: 'Beatriz Nogueira', cpf: '455.210.674-09', nascimento: '2002-08-22', telefone: '(11) 97456-1122', alergias: 'Alergia a bijuterias (usar apenas Titânio)' }
+        ];
+
+        let catalogo = [
+            {
+                id: 1, nome: 'Sessão Tatuagem P (até 8cm)', tipo: 'servico', categoria: 'Tatuagem',
+                preco: 350.00, status: 'ativo', duracao: 90, estoque: null,
+                descricao: 'Traço fino, minimalista ou escrita autoral com materiais 100% descartáveis.',
+                imagem: 'https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2, nome: 'Sessão Tatuagem M (até 18cm)', tipo: 'servico', categoria: 'Tatuagem',
+                preco: 750.00, status: 'ativo', duracao: 180, estoque: null,
+                descricao: 'Projetos sombreados, blackwork ou neo-tradicional com estudo anatômico.',
+                imagem: 'https://images.unsplash.com/photo-1590246814883-57c511e76917?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3, nome: 'Aplicação de Body Piercing', tipo: 'servico', categoria: 'Piercing',
+                preco: 120.00, status: 'ativo', duracao: 40, estoque: null,
+                descricao: 'Perfuração asséptica (orelha, septo, nostril ou umbigo). Joia vendida à parte.',
+                imagem: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4, nome: 'Argola Segmentada Titânio ASTM F-136', tipo: 'produto', categoria: 'Joias',
+                preco: 145.00, status: 'ativo', duracao: null, estoque: 18,
+                descricao: 'Titânio grau implante hipoalergênico com polimento espelhado.',
+                imagem: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5, nome: 'Pomada Cicatrizante InkCare 30g', tipo: 'produto', categoria: 'Cuidados',
+                preco: 55.00, status: 'ativo', duracao: null, estoque: 32,
+                descricao: 'Fórmula vegana com D-Pantenol e manteiga de karité para regeneração rápida.',
+                imagem: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // Data padrão de amanhã para exemplo
+        const amanha = new Date();
+        amanha.setDate(amanha.getDate() + 1);
+        const dataAmanhaStr = amanha.toISOString().split('T')[0];
+
+        let agendamentos = [
+            {
+                id: 101,
+                clienteId: 1,
+                profissional: 'Sala 01 — Tatuagem (Artista Kael)',
+                data: dataAmanhaStr,
+                hora: '14:00',
+                itensIds: [2, 5],
+                status: 'confirmado'
+            },
+            {
+                id: 102,
+                clienteId: 3,
+                profissional: 'Cabine 03 — Body Piercing (Luna)',
+                data: dataAmanhaStr,
+                hora: '16:30',
+                itensIds: [3, 4],
+                status: 'pendente'
+            }
+        ];
+
+        // --- NOTIFICAÇÕES TOAST ---
+        function showToast(mensagem, tipo = 'sucesso') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = tipo === 'erro' ? 'bg-red-900 border-red-500' : 'bg-inkBrown border-inkCream/40';
+            toast.className = `${bgClass} text-inkWhite border px-5 py-3.5 shadow-xl text-xs tracking-wide flex items-center justify-between gap-4 transition-all`;
+            toast.innerHTML = `<span>${mensagem}</span><button onclick="this.parentElement.remove()" class="font-bold">&times;</button>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function alternarCampoTipo() {
+            const tipo = document.getElementById('item-tipo').value;
+            document.getElementById('campo-duracao').classList.toggle('hidden', tipo === 'produto');
+            document.getElementById('campo-estoque').classList.toggle('hidden', tipo === 'servico');
+        }
+
+        // --- PILAR 1: CLIENTES (+18 ANOS E CPF ÚNICO) ---
+        function calcularIdade(dataNasc) {
+            const hoje = new Date();
+            const nasc = new Date(dataNasc + 'T00:00:00');
+            let idade = hoje.getFullYear() - nasc.getFullYear();
+            const m = hoje.getMonth() - nasc.getMonth();
+            if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
+            return idade;
+        }
+
+        function cadastrarCliente(e) {
+            e.preventDefault();
+            const nome = document.getElementById('cli-nome').value.trim();
+            const cpf = document.getElementById('cli-cpf').value.trim();
+            const nascimento = document.getElementById('cli-nasc').value;
+            const telefone = document.getElementById('cli-tel').value.trim();
+            const alergias = document.getElementById('cli-alergias').value.trim();
+
+            // Regra de Negócio Cenário 06: Maior de 18 anos
+            const idade = calcularIdade(nascimento);
+            if (idade < 18) {
+                showToast(`Bloqueado: Cliente possui ${idade} anos. Atendimento permitido apenas para maiores de 18 anos.`, 'erro');
+                return;
+            }
+
+            // Regra de Negócio: CPF Único
+            if (clientes.some(c => c.cpf === cpf)) {
+                showToast('Erro de validação: Este CPF já está cadastrado no sistema.', 'erro');
+                return;
+            }
+
+            clientes.push({
+                id: Date.now(),
+                nome, cpf, nascimento, telefone, alergias
+            });
+
+            e.target.reset();
+            toggleModal('modal-cliente');
+            renderClientes();
+            popularSelectClientes();
+            showToast('Cliente maior de 18 anos cadastrado com sucesso!');
+        }
+
+        function excluirCliente(id) {
+            clientes = clientes.filter(c => c.id !== id);
+            renderClientes();
+            popularSelectClientes();
+            showToast('Registro de cliente removido.');
+        }
+
+        function renderClientes() {
+            const busca = document.getElementById('busca-cliente').value.toLowerCase();
+            const tbody = document.getElementById('tabela-clientes');
+            const filtrados = clientes.filter(c =>
+                c.nome.toLowerCase().includes(busca) || c.cpf.includes(busca)
+            );
+
+            tbody.innerHTML = filtrados.map(c => {
+                const idade = calcularIdade(c.nascimento);
+                const dataBr = c.nascimento.split('-').reverse().join('/');
+                return `
+                    <tr class="hover:bg-inkCream/40 transition">
+                        <td class="py-3.5 px-4 font-semibold">${c.nome}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs">${c.cpf}</td>
+                        <td class="py-3.5 px-4">${dataBr} <span class="ml-1 text-[11px] bg-inkBrown text-inkWhite px-2 py-0.5">${idade} anos</span></td>
+                        <td class="py-3.5 px-4">${c.telefone}</td>
+                        <td class="py-3.5 px-4 text-xs text-inkBlack/80">${c.alergias}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button onclick="excluirCliente(${c.id})" class="text-xs uppercase tracking-wider text-red-700 hover:underline font-semibold">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- PILAR 2: CATÁLOGO DE PRODUTOS E SERVIÇOS ---
+        function cadastrarItemCatalogo(e) {
+            e.preventDefault();
+            const nome = document.getElementById('item-nome').value.trim();
+            const tipo = document.getElementById('item-tipo').value;
+            const categoria = document.getElementById('item-categoria').value;
+            const preco = parseFloat(document.getElementById('item-preco').value);
+            const duracao = tipo === 'servico' ? parseInt(document.getElementById('item-duracao').value) : null;
+            const estoque = tipo === 'produto' ? parseInt(document.getElementById('item-estoque').value) : null;
+            const descricao = document.getElementById('item-desc').value.trim();
+
+            catalogo.push({
+                id: Date.now(),
+                nome, tipo, categoria, preco, status: 'ativo', duracao, estoque, descricao,
+                imagem: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80'
+            });
+
+            e.target.reset();
+            alternarCampoTipo();
+            toggleModal('modal-produto');
+            renderCatalogo();
+            popularCheckboxesAgendamento();
+            showToast('Item adicionado ao catálogo do estúdio!');
+        }
+
+        function renderCatalogo() {
+            const filtroTipo = document.getElementById('filter-tipo').value;
+            const filtroCat = document.getElementById('filter-categoria').value;
+            const ordemPreco = document.getElementById('sort-preco').value;
+
+            let lista = [...catalogo];
+
+            if (filtroTipo !== 'todos') lista = lista.filter(i => i.tipo === filtroTipo);
+            if (filtroCat !== 'todas') lista = lista.filter(i => i.categoria === filtroCat);
+            if (ordemPreco === 'asc') lista.sort((a, b) => a.preco - b.preco);
+            if (ordemPreco === 'desc') lista.sort((a, b) => b.preco - a.preco);
+
+            const grid = document.getElementById('grid-catalogo');
+            grid.innerHTML = lista.map(item => `
+                <div class="bg-inkCharcoal border border-inkWhite/10 flex flex-col justify-between group hover:border-inkBrown transition">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${item.imagem}" alt="${item.nome}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-inkBlack/90 text-inkCream text-[10px] uppercase tracking-widest px-3 py-1 border border-inkWhite/15">
+                                ${item.tipo === 'servico' ? 'Serviço' : 'Produto'} • ${item.categoria}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="text-lg font-semibold text-inkWhite">${item.nome}</h3>
+                                <span class="text-lg font-bold text-inkCream whitespace-nowrap">R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                            <p class="text-xs text-inkCream/70 mt-2 leading-relaxed">${item.descricao}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-inkWhite/10 flex justify-between items-center text-xs text-inkCream/80">
+                        <span>
+                            ${item.tipo === 'servico' ? `⏱ Duração: ${item.duracao} min` : `📦 Estoque: ${item.estoque} un.`}
+                        </span>
+                        <a href="#agendamentos" class="text-inkCream underline hover:text-inkBrown uppercase tracking-wider font-semibold">Selecionar →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- PILAR 3: AGENDAMENTOS ---
+        function popularSelectClientes() {
+            const select = document.getElementById('ag-cliente');
+            select.innerHTML = clientes.map(c =>
+                `<option value="${c.id}">${c.nome} (CPF: ${c.cpf})</option>`
+            ).join('');
+        }
+
+        function popularCheckboxesAgendamento() {
+            const container = document.getElementById('ag-itens-lista');
+            container.innerHTML = catalogo.map(item => `
+                <label class="flex items-center justify-between text-xs p-2 hover:bg-inkCream cursor-pointer border-b border-inkBlack/5 last:border-0">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" value="${item.id}" onchange="calcularResumoAgendamento()" class="ag-item-check accent-inkBrown w-4 h-4">
+                        <div>
+                            <span class="font-semibold block">${item.nome}</span>
+                            <span class="text-[10px] uppercase text-inkBlack/60">${item.tipo} ${item.duracao ? `• ${item.duracao} min` : ''}</span>
+                        </div>
+                    </div>
+                    <span class="font-bold text-inkBrown">R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+                </label>
+            `).join('');
+        }
+
+        function calcularResumoAgendamento() {
+            const selecionados = Array.from(document.querySelectorAll('.ag-item-check:checked')).map(el => parseInt(el.value));
+            let total = 0;
+            let duracao = 0;
+
+            selecionados.forEach(id => {
+                const item = catalogo.find(i => i.id === id);
+                if (item) {
+                    total += item.preco;
+                    if (item.duracao) duracao += item.duracao;
+                }
+            });
+
+            document.getElementById('ag-resumo-duracao').innerText = `${duracao} min`;
+            document.getElementById('ag-resumo-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function criarAgendamento(e) {
+            e.preventDefault();
+            const clienteId = parseInt(document.getElementById('ag-cliente').value);
+            const profissional = document.getElementById('ag-profissional').value;
+            const data = document.getElementById('ag-data').value;
+            const hora = document.getElementById('ag-hora').value;
+            const itensIds = Array.from(document.querySelectorAll('.ag-item-check:checked')).map(el => parseInt(el.value));
+
+            if (itensIds.length === 0) {
+                showToast('Selecione pelo menos um serviço ou produto para o agendamento.', 'erro');
+                return;
+            }
+
+            // Regra de Negócio: Bloquear datas retroativas
+            const hojeStr = new Date().toISOString().split('T')[0];
+            if (data < hojeStr) {
+                showToast('Erro: Não é permitido realizar agendamentos em datas retroativas.', 'erro');
+                return;
+            }
+
+            // Regra de Negócio: Bloquear conflito de horário no mesmo profissional/sala
+            const conflito = agendamentos.some(ag =>
+                ag.status !== 'cancelado' &&
+                ag.profissional === profissional &&
+                ag.data === data &&
+                ag.hora === hora
+            );
+
+            if (conflito) {
+                showToast(`Conflito de Agenda: ${profissional} já possui reserva neste dia e horário.`, 'erro');
+                return;
+            }
+
+            agendamentos.unshift({
+                id: Math.floor(Math.random() * 900) + 103,
+                clienteId,
+                profissional,
+                data,
+                hora,
+                itensIds,
+                status: 'pendente'
+            });
+
+            e.target.reset();
+            calcularResumoAgendamento();
+            renderAgendamentos();
+            showToast('Sessão agendada e bloqueada na agenda com sucesso!');
+        }
+
+        function alterarStatusAgendamento(id, novoStatus) {
+            const ag = agendamentos.find(a => a.id === id);
+            if (ag) {
+                ag.status = novoStatus;
+                renderAgendamentos();
+                showToast(`Status da sessão #${id} atualizado para ${novoStatus.toUpperCase()}.`);
+            }
+        }
+
+        function renderAgendamentos() {
+            const container = document.getElementById('lista-agendamentos');
+            container.innerHTML = agendamentos.map(ag => {
+                const cliente = clientes.find(c => c.id === ag.clienteId) || { nome: 'Cliente Removido', alergias: '-' };
+                const itens = ag.itensIds.map(id => catalogo.find(i => i.id === id)).filter(Boolean);
+                const total = itens.reduce((acc, i) => acc + i.preco, 0);
+                const duracaoTotal = itens.reduce((acc, i) => acc + (i.duracao || 0), 0);
+                const dataBr = ag.data.split('-').reverse().join('/');
+
+                const coresStatus = {
+                    pendente: 'bg-amber-100 text-amber-900 border-amber-300',
+                    confirmado: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+                    concluido: 'bg-inkBlack text-inkWhite border-inkBlack',
+                    cancelado: 'bg-red-100 text-red-900 border-red-300'
+                };
+
+                return `
+                    <div class="border border-inkBlack/15 p-5 bg-inkCream/25 hover:bg-inkCream/50 transition">
+                        <div class="flex flex-wrap justify-between items-start gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-mono font-bold text-inkBrown">#${ag.id}</span>
+                                    <h4 class="font-bold text-base">${cliente.nome}</h4>
+                                </div>
+                                <p class="text-xs text-inkBlack/70 mt-0.5">${ag.profissional}</p>
+                                <p class="text-[11px] text-red-800 mt-1"><strong>Alergias:</strong> ${cliente.alergias}</p>
+                            </div>
+
+                            <div class="text-right">
+                                <span class="inline-block text-[10px] uppercase tracking-widest font-bold px-3 py-1 border ${coresStatus[ag.status]}">
+                                    ${ag.status}
+                                </span>
+                                <p class="text-xs font-semibold mt-2">📅 ${dataBr} às ${ag.hora} (${duracaoTotal} min)</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-inkBlack/10 flex flex-wrap justify-between items-center gap-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${itens.map(i => `<span class="text-[11px] bg-inkWhite border border-inkBlack/15 px-2.5 py-0.5">${i.nome}</span>`).join('')}
+                            </div>
+
+                            <div class="flex items-center gap-4 ml-auto">
+                                <span class="text-base font-bold text-inkBrown">Total: R$ ${total.toFixed(2).replace('.', ',')}</span>
+                                <select onchange="alterarStatusAgendamento(${ag.id}, this.value)" class="text-xs border border-inkBlack/20 bg-inkWhite px-2.5 py-1.5 uppercase tracking-wider">
+                                    <option value="pendente" ${ag.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+                                    <option value="confirmado" ${ag.status === 'confirmado' ? 'selected' : ''}>Confirmado</option>
+                                    <option value="concluido" ${ag.status === 'concluido' ? 'selected' : ''}>Concluído</option>
+                                    <option value="cancelado" ${ag.status === 'cancelado' ? 'selected' : ''}>Cancelado</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('ag-data').min = new Date().toISOString().split('T')[0];
+            renderClientes();
+            renderCatalogo();
+            popularSelectClientes();
+            popularCheckboxesAgendamento();
+            renderAgendamentos();
+        });
+    </script>
+</body>
+</html>

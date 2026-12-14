@@ -11,14 +11,13 @@ final class Produto extends Model {
     protected $table = 'produtos';
 
     protected $fillable = [
-    'categoria_id',
-    'sku',
-    'nome',
-    'preco',
-    'estoque',
-    'imagem'
-];
-
+        'categoria_id',
+        'sku',
+        'nome',
+        'preco',
+        'estoque',
+        'imagem',
+    ];
 
     public function categoria(): BelongsTo {
         return $this->belongsTo(Categoria::class);

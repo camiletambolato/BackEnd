@@ -20,12 +20,6 @@ Route::prefix('clientes')->name('clientes.')->group(function () {
     Route::get('/', [ClienteController::class, 'index'])->name('index');
 });
 
-
-// Rotas de Clientes e Perfis Financeiros
-Route::prefix('clientes')->name('clientes.')->group(function () {
-    Route::get('/', [ClienteController::class, 'index'])->name('index');
-});
-
 // Rotas de Produtos
 Route::prefix('produtos')->name('produtos.')->group(function () {   
     Route::get('/', [ProdutoController::class, 'index'])->name('index');
