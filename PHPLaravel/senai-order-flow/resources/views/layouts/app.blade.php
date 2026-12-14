@@ -16,8 +16,14 @@
         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.88rem; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
         th { color: #94a3b8; font-weight: 600; background: #0f172a; }
-        .btn { display: inline-block; background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.8rem; border: none; }
+        .btn { display: inline-block; background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.8rem; border: none; cursor: pointer; }
         .btn:hover { background: #0369a1; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; color: #cbd5e1; font-weight: 600; font-size: 0.88rem; }
+        .form-control { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.9rem; }
+        .erro-campo { color: #f87171; font-size: 0.82rem; margin-top: 4px; }
+        .alerta-erro { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; }
+        .alerta-sucesso { background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; }
         footer { text-align: center; padding: 25px 0; color: #64748b; font-size: 0.8rem; border-top: 1px solid #1e293b; margin-top: 40px; }
     </style>
 </head>
@@ -27,6 +33,7 @@
         <nav>
             <a href="{{ route('pedidos.index') }}" class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">Pedidos & Cotações</a>
             <a href="{{ route('clientes.index') }}" class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">Clientes & Crédito (1:1)</a>
+            <a href="{{ route('produtos.index') }}" class="{{ request()->routeIs('produtos.*') ? 'ativo' : '' }}">Produtos</a>
         </nav>
     </header>
 

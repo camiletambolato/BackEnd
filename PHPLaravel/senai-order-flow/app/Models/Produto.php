@@ -19,6 +19,7 @@ final class Produto extends Model {
         'imagem',
     ];
 
+
     public function categoria(): BelongsTo {
         return $this->belongsTo(Categoria::class);
     }
